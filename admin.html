@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | TI-Verde</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <header>
+    <nav>
+      <a class="logo" href="index.html">TI<span>-Verde</span></a>
+      <a href="index.html">← Voltar ao site</a>
+    </nav>
+  </header>
+  <main class="admin-wrap">
+    <div class="admin-top">
+      <div>
+        <small>ÁREA RESTRITA</small>
+        <h1>Gestão de iniciativas TI-Verde</h1>
+        <p class="admin-small">Entre com a conta administrativa criada no Supabase Auth.</p>
+      </div>
+      <a href="index.html">Ver site público</a>
+    </div>
+
+    <section id="login-panel" class="admin-panel">
+      <h2>Entrar</h2>
+      <form id="login-form" class="admin-form">
+        <label>E-mail
+          <input id="login-email" type="email" autocomplete="username" required>
+        </label>
+        <label>Senha
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="wide admin-actions">
+          <button class="admin-btn" id="login-button" type="submit">Entrar</button>
+        </div>
+      </form>
+      <div id="login-message" class="admin-message admin-hidden" role="status"></div>
+    </section>
+
+    <section id="app-panel" class="admin-hidden">
+      <div class="admin-panel">
+        <div class="admin-top">
+          <div><h2>Iniciativas</h2><p class="admin-small">Criar, consultar, editar e desativar iniciativas.</p></div>
+          <button class="admin-btn secondary" id="logout-button" type="button">Sair</button>
+        </div>
+        <div id="initiative-message" class="admin-message admin-hidden" role="status"></div>
+        <form id="initiative-form" class="admin-form">
+          <input type="hidden" id="initiative-id">
+          <label>Categoria
+            <select id="initiative-category" required></select>
+          </label>
+          <label>Nome da iniciativa
+            <input id="initiative-name" maxlength="180" required>
+          </label>
+          <label class="wide">Descrição
+            <textarea id="initiative-description" maxlength="2000"></textarea>
+          </label>
+          <label>Status
+            <select id="initiative-status"><option value="ativo">Ativa</option><option value="inativo">Inativa</option></select>
+          </label>
+          <div class="wide admin-actions">
+            <button class="admin-btn" id="initiative-save" type="submit">Salvar iniciativa</button>
+            <button class="admin-btn secondary" id="initiative-cancel" type="button">Limpar / cancelar edição</button>
+          </div>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Categoria</th><th>Iniciativa</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="initiative-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Ações relacionadas</h2>
+        <p class="admin-small">Cada ação fica vinculada a uma iniciativa. Excluir significa desativar, preservando o histórico.</p>
+        <div id="action-message" class="admin-message admin-hidden" role="status"></div>
+        <form id="action-form" class="admin-form">
+          <input type="hidden" id="action-id">
+          <label>Iniciativa
+            <select id="action-initiative" required></select>
+          </label>
+          <label>Status
+            <select id="action-status"><option value="ativo">Ativa</option><option value="inativo">Inativa</option></select>
+          </label>
+          <label class="wide">Descrição da ação
+            <textarea id="action-description" maxlength="2000" required></textarea>
+          </label>
+          <div class="wide admin-actions">
+            <button class="admin-btn" type="submit">Salvar ação</button>
+            <button class="admin-btn secondary" id="action-cancel" type="button">Limpar / cancelar edição</button>
+          </div>
+        </form>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Iniciativa</th><th>Ação</th><th>Status</th><th>Opções</th></tr></thead>
+            <tbody id="action-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <p class="admin-small">A proteção das operações é feita pelas políticas RLS do Supabase. Não coloque uma chave secreta ou service_role neste site.</p>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
